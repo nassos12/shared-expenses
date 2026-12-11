@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Έξοδα Σάκη–Τάκη</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;background:#f3f5f7;color:#202124}main{max-width:560px;margin:40px auto;padding:20px}input,button{width:100%;padding:14px;margin:8px 0;font:inherit;border:1px solid #bbb;border-radius:8px}button{background:#1769aa;color:white;cursor:pointer}iframe{border:0;width:100%;height:100dvh;display:block} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="setup"><h1>Έξοδα Σάκη–Τάκη</h1><p>Συμπλήρωσε τη διεύθυνση της εφαρμογής Google Apps Script. Θα αποθηκευτεί μόνο στον συγκεκριμένο browser.</p><form id="form"><input id="url" type="url" required placeholder="https://script.google.com/macros/s/…/exec" aria-label="Διεύθυνση εφαρμογής"><button>Άνοιγμα εφαρμογής</button></form><p id="error" role="alert"></p></main>
+<iframe id="app" title="Έξοδα Σάκη–Τάκη" hidden referrerpolicy="no-referrer"></iframe>
+<script>
+const key='shared-expenses-app-url';
+function valid(s){try{const u=new URL(s);return u.origin==='https://script.google.com'&&/^\/macros\/s\/[\w-]+\/exec$/.test(u.pathname)&&!u.search&&!u.hash}catch(e){return false}}
+function openApp(s){document.getElementById('setup').hidden=true;const frame=document.getElementById('app');frame.src=s;frame.hidden=false;}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const s=document.getElementById('url').value.trim();if(!valid(s)){document.getElementById('error').textContent='Χρειάζεται έγκυρη διεύθυνση Google Apps Script που τελειώνει σε /exec.';return;}try{localStorage.setItem(key,s)}catch(e){}openApp(s)});
+try{const s=localStorage.getItem(key);if(s&&valid(s))openApp(s)}catch(e){}
+</script>
+</body>
+</html>
